@@ -1,0 +1,25 @@
+<html>
+<body>
+<h1>Music</h1>
+ <h3>Enter Song </h3>
+ <form action="" method="get">
+ <label for="song">Song:</label>
+ <input type="text" name="name" value= "{{ request.GET.q }}" ><br><br>
+ <button type="submit" >Search</button>
+ </form>
+ <table border="1">
+ <tr>
+ <th> Song </th>
+ <th> Artist </th>
+ <th> Date </th>
+ </tr>
+ <tr>
+    {% for i in music %}
+ <td> {{i.name}} </td>
+ <td> {{i.artist}} </td>
+ <td> {{i.year}} </td>
+ </tr>
+{% endfor %}
+ </table>
+</body>
+</html>
