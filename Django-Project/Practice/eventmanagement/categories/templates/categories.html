@@ -1,0 +1,15 @@
+<html>
+<head>
+ <title>Event Categories</title>
+</head>
+<body>
+ <h1>Event Categories</h1>
+ <ul>
+    {% for i in categories %}
+ <li>{{i.name}}</li>
+{% endfor %}
+</ul>
+ <br/>
+ <a href="/upcoming-events">View Upcoming Events</a>
+</body>
+</html>
