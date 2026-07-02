@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Search Student</h2>
+
+<form method="GET">
+
+<input type="text"
+       name="q"
+       placeholder="Enter Name">
+
+<input type="submit"
+       value="Search">
+
+</form>
+
+<br>
+
+{% if student %}
+
+<table border="1">
+
+<tr>
+
+<th>Name</th>
+
+<th>Roll</th>
+
+<th>Branch</th>
+
+<th>Semester</th>
+
+<th>Email</th>
+
+</tr>
+
+<tr>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.roll }}</td>
+
+<td>{{ student.branch }}</td>
+
+<td>{{ student.semester }}</td>
+
+<td>{{ student.email }}</td>
+
+</tr>
+
+</table>
+
+{% elif request.GET.search %}
+
+<h3>NO DATA</h3>
+
+{% endif %}
+
+{% endblock %}

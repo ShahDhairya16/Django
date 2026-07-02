@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Search Student</h2>
+
+<form method="GET">
+
+<input type="text"
+       name="q"
+       placeholder="Enter Name">
+
+<input type="submit"
+       value="Search">
+
+</form>
+
+<h3>Student Table</h3>
+
+<table border="1">
+
+<tr>
+
+<th>ID</th>
+
+<th>stuid</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Result</th>
+
+</tr>
+
+{% for i in students %}
+
+<tr>
+
+<td>{{ i.ID }}</td>
+
+<td>{{ i.stuid }}</td>
+
+<td>{{ i.name }}</td>
+
+<td>{{ i.email }}</td>
+<td>{{ i.result }}</td>
+
+<td>
+
+<a href="{% url 'studinfo' stuid=i.stuid %}">Information</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
