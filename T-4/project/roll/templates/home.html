@@ -47,9 +47,9 @@
 <td>{{ i.result }}</td>
 
 <td>
-
-<a href="{% url 'studinfo' stuid=i.stuid %}">Information</a>
-
+<a href="{% url 'studinfo' stuid=i.stuid %}">Info</a> |
+<a href="{% url 'student_update' stuid=i.stuid %}">Edit</a> |
+<a href="{% url 'student_delete' stuid=i.stuid %}">Delete</a>
 </td>
 
 </tr>
@@ -59,3 +59,5 @@
 </table>
 
 {% endblock %}
+
+<a href="{% url 'student_create' %}">+ Add Student</a>

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ action }} Student</h2>
+<form method="POST">
+  {% csrf_token %}
+  {% if action == 'Add' %}
+  <label>ID: <input type="number" name="ID" required></label><br>
+  <label>Stuid: <input type="text" name="stuid" required></label><br>
+  {% endif %}
+  <label>Name: <input type="text" name="name" value="{{ student.name }}" required></label><br>
+  <label>Email: <input type="text" name="email" value="{{ student.email }}" required></label><br>
+  <label>Result: <input type="text" name="result" value="{{ student.result }}" required></label><br>
+  <button type="submit">{{ action }}</button>
+  <a href="/">Cancel</a>
+</form>
+{% endblock %}
